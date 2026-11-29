@@ -2,40 +2,35 @@
 <html lang="th">
 	<head>
 		<meta charset="UTF-8" />
+		<!-- ป้องกันหน้าจอซูมเข้า-ออกเองเวลาแตะช่องกรอกข้อมูล -->
 		<meta
 			name="viewport"
-			content="width=device-width, initial-scale=1.0" />
-		<title>ระบบสรุปรายงานยอดขายประจำวัน - 05610 บางมะเดื่อ</title>
-<!-- ตั้งค่าให้เปิดแบบเต็มจอ (ซ่อนแถบ URL ของ Safari) -->
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
+			content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+		/>
 
-<!-- ปรับสีแถบสถานะด้านบนสุด (แบตเตอรี่/เวลา) -->
-<!-- เลือกใช้: default (ตัวหนังสือดำ), black (แถบดำ), หรือ black-translucent (โปร่งใสทะลุพื้นหลัง) -->
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+		<!-- 1. บังคับเปิดแบบเต็มจอ (ซ่อนแถบ URL และปุ่มด้านล่างของ Safari) -->
+		<meta name="apple-mobile-web-app-capable" content="yes" />
 
-<!-- ชื่อแอปที่จะแสดงใต้ไอคอนบนหน้าจอโฮม -->
-<meta name="apple-mobile-web-app-title" content="Dailysales">
+		<!-- 2. ปรับสีแถบสถานะด้านบนสุด (แบตเตอรี่/เวลา) ให้กลืนไปกับหน้าเว็บ -->
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
-<!-- รูปไอคอนแอป (ขนาดแนะนำ 180x180 px นามสกุล .png) -->
-<link rel="apple-touch-icon" href="icon.png">
-
-<!-- เชื่อมต่อไฟล์ตั้งค่าหลัก (สร้างในขั้นตอนที่ 2) -->
-<link rel="manifest" href="manifest.json">
+		<!-- 3. ตั้งชื่อแอปที่จะไปโผล่ใต้ไอคอนบนหน้าจอโฮม -->
+		<meta name="apple-mobile-web-app-title" content="DailySalesReport" />
+		<title>Daily Sales Report</title>
 
 		<!-- Google Fonts (Prompt / Inter) -->
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link
-			rel="preconnect"
-			href="https://fonts.gstatic.com"
-			crossorigin />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
 			href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap"
-			rel="stylesheet" />
+			rel="stylesheet"
+		/>
 		<!-- FontAwesome Icons -->
 		<link
 			rel="stylesheet"
-			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+		/>
+		<head> </head>
 		<style>
 			body {
 			    font-family: 'Prompt', sans-serif;
@@ -60,31 +55,29 @@
 	</head>
 	<body class="min-h-screen text-gray-800 pb-12">
 		<!-- Header Navbar -->
-		<header
-			class="bg-gradient-to-r from-emerald-600 via-teal-600 to-green-600 text-white shadow-md sticky top-0 z-30">
-			<div
-				class="max-w-6xl mx-auto px-4 pt-[44pt] pb-3 flex items-center justify-between">
+		<header class="bg-[#105843] text-white shadow-md sticky top-0 z-30">
+			<div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
 				<div class="flex items-center space-x-3">
 					<div
-						class="bg-white text-emerald-600 w-10 h-10 rounded-xl flex items-center justify-center font-bold text-xl shadow">
-						7
+						class="bg-[#E25E00] text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold text-xl shadow"
+					>
+						7-11
 					</div>
 					<div>
-						<h1
-							class="font-bold text-lg leading-tight flex items-center gap-1.5">
+						<h1 class="font-bold text-lg leading-tight flex items-center gap-1.5">
 							05610บางมะเดื่อ <span>🤩</span>
 						</h1>
-						<p
-							class="text-xs text-emerald-100 font-light">
+						<p class="text-xs text-emerald-100 font-light">
 							ระบบสร้างข้อความรายงานยอดขายประจำวัน
 						</p>
 					</div>
 				</div>
 				<button
 					onclick="resetForm()"
-					class="text-xs bg-emerald-700/50 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg border border-emerald-400/30 transition flex items-center gap-1">
+					class="text-xs bg-emerald-700/50 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg border border-emerald-400/30 transition flex items-center gap-1"
+				>
 					<i class="fa-solid fa-rotate-right"></i>
-					ล้างข้อมูล
+					ล้าง
 				</button>
 			</div>
 		</header>
@@ -96,11 +89,10 @@
 				<div class="lg:col-span-7 space-y-5">
 					<!-- Date Selector Card -->
 					<div
-						class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex flex-wrap items-center justify-between gap-3">
-						<div
-							class="flex items-center gap-2 text-gray-700 font-medium">
-							<i
-								class="fa-regular fa-calendar-days text-emerald-600 text-lg"></i>
+						class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex flex-wrap items-center justify-between gap-3"
+					>
+						<div class="flex items-center gap-2 text-gray-700 font-medium">
+							<i class="fa-regular fa-calendar-days text-emerald-600 text-lg"></i>
 							<span>วันที่รายงาน :</span>
 						</div>
 						<div class="flex items-center gap-2">
@@ -108,40 +100,40 @@
 								type="date"
 								id="reportDate"
 								onchange="updateReport()"
-								class="border border-gray-300 bg-white rounded-xl px-3 py-0 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-sm text-gray-700 shadow-sm" />
+								class="border border-gray-300 bg-white rounded-xl px-3 py-0 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-sm text-gray-700 shadow-sm"
+							/>
 						</div>
-<div class="w-full flex justify-between items-center">
-	<div class="flex items-center gap-1">
-		<i class="fa-solid fa-copy text-emerald-600 text-lg"></i>
-  		<label for="shiftSelect" class="block text-md font-medium">รูปแบบรายงานประจำผลัด :
-  		</label>
-</div>
-	<select 
-		id="shiftSelect" 
-		name="shiftSelect"
-		class="rounded-3xl border border-gray-200 bg-white px-1 py-1 text-gray-800 shadow-sm text-center text-sm 0 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none">
-		<option value="" disabled selected>เลือกผลัด</option>
-		<option value="shift1">ผลัดเช้า</option>
-		<option value="shift2">ผลัดบ่าย</option>
-		<option value="shift3">ผลัดสิ้นวัน</option>
-	</select>
-</div>
+						<div class="w-full flex justify-between items-center">
+							<div class="flex items-center gap-1">
+								<i class="fa-solid fa-copy text-emerald-600 text-lg"></i>
+								<label for="shiftSelect" class="block text-md font-medium"
+									>รูปแบบรายงานประจำผลัด :
+								</label>
+							</div>
+							<select
+								id="shiftSelect"
+								name="shiftSelect"
+								class="rounded-3xl border border-gray-200 bg-white px-1 py-1 text-gray-800 shadow-sm text-center text-sm 0 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none"
+							>
+								<option value="" disabled selected>เลือกผลัด</option>
+								<option value="shift1" id="MorShift">ผลัดเช้า</option>
+								<option value="shift2" id="AftShift">ผลัดบ่าย</option>
+								<option value="shift3" id="NigShift">ผลัดสิ้นวัน</option>
+							</select>
+						</div>
 					</div>
 
 					<!-- Section 1: ยอดขายหลัก -->
-					<div
-						class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
+					<div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
 						<h2
-							class="text-base font-semibold text-gray-800 border-b border-gray-100 pb-2 mb-4 flex items-center gap-2">
-							<i
-								class="fa-solid fa-chart-line text-emerald-500"></i>
-							ยอดขายและลูกค้า
+							class="text-base font-semibold text-gray-800 border-b border-gray-100 pb-2 mb-4 flex items-center gap-2"
+						>
+							<i class="fa-solid fa-chart-line text-emerald-500"></i>
+							รายงานยอดขายและลูกค้า
 						</h2>
-						<div
-							class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+						<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 							<div>
-								<label
-									class="block text-xs font-medium text-gray-600 mb-1"
+								<label class="block text-xs font-medium text-gray-600 mb-1"
 									>ยอดขาย (บาท)</label
 								>
 								<input
@@ -150,13 +142,12 @@
 									inputmode="decimal"
 									pattern="[0-9.]*"
 									oninput="formatNumberInput(this)"
-									class="w-full border border-gray-200 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition" />
+									class="w-full border border-gray-200 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition"
+								/>
 							</div>
 							<div>
-								<label
-									class="block text-xs font-medium text-gray-600 mb-1"
-									>🍇 จำนวนลูกค้า
-									(คน)</label
+								<label class="block text-xs font-medium text-gray-600 mb-1"
+									>จำนวนลูกค้า (คน)</label
 								>
 								<input
 									type="text"
@@ -164,12 +155,12 @@
 									inputmode="decimal"
 									pattern="[0-9.]*"
 									oninput="formatNumberInput(this)"
-									class="w-full border border-gray-200 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition" />
+									class="w-full border border-gray-200 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition"
+								/>
 							</div>
 							<div>
-								<label
-									class="block text-xs font-medium text-gray-600 mb-1"
-									>🍒 ต่อหัว (บาท)</label
+								<label class="block text-xs font-medium text-gray-600 mb-1"
+									>ต่อหัว (บาท)</label
 								>
 								<input
 									type="text"
@@ -177,12 +168,12 @@
 									inputmode="decimal"
 									pattern="[0-9.]*"
 									oninput="formatNumberInput(this)"
-									class="w-full border border-gray-200 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition" />
+									class="w-full border border-gray-200 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition"
+								/>
 							</div>
 							<div>
-								<label
-									class="block text-xs font-medium text-gray-600 mb-1"
-									>🍭 TMw (%)</label
+								<label class="block text-xs font-medium text-gray-600 mb-1"
+									>ชำระผ่าน TMW</label
 								>
 								<div class="relative">
 									<input
@@ -191,23 +182,18 @@
 										inputmode="decimal"
 										pattern="[0-9.]*"
 										oninput="formatNumberInput(this)"
-										class="w-full border border-gray-200 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none transition pr-8" />
-									<span
-										class="absolute right-3 top-2 text-xs text-gray-400"
-										>%</span
-									>
+										class="w-full border border-gray-200 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none transition pr-8"
+									/>
+									<span class="absolute right-3 top-2 text-xs text-gray-400">%</span>
 								</div>
 							</div>
 							<div
-								class="sm:col-span-2 bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-200/70">
-								<label
-									class="block text-xs font-medium text-emerald-800 mb-1">
+								class="sm:col-span-2 bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-200/70"
+							>
+								<label class="block text-xs font-medium text-emerald-800 mb-1">
 									ยอดขายรวมสะสม (บาท)
-									<span
-										class="text-[11px] font-normal text-emerald-600"
-										>*ใช้คำนวณ %
-										ตัดจ่ายสะสมเท่านั้น
-										ไม่แสดงในรายงาน</span
+									<span class="text-[11px] font-normal text-emerald-600"
+										>*ใช้คำนวณ % ตัดจ่ายสะสมเท่านั้น ไม่แสดงในรายงาน</span
 									>
 								</label>
 								<input
@@ -216,164 +202,149 @@
 									inputmode="decimal"
 									pattern="[0-9.]*"
 									oninput="formatNumberInput(this)"
-									class="w-full bg-white border border-emerald-200 rounded-lg px-3 py-1.5 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+									class="w-full bg-white border border-emerald-200 rounded-lg px-3 py-1.5 text-sm focus:ring-2 focus:ring-emerald-500 outline-none"
+								/>
 							</div>
 						</div>
 					</div>
 
 					<!-- Section 2: ยอดขายแยกตามหมวดสินค้า -->
-					<div
-						class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
+					<div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
 						<h2
-							class="text-base font-semibold text-gray-800 border-b border-gray-100 pb-2 mb-4 flex items-center gap-2">
-							<i
-								class="fa-solid fa-store text-amber-500"></i>
-							หมวดสินค้าและบริการ
+							class="text-base font-semibold text-gray-800 border-b border-gray-100 pb-2 mb-4 flex items-center gap-2"
+						>
+							<i class="fa-solid fa-store text-amber-500"></i>
+							รายงานยอดขายราย PMA และอื่นๆ
 						</h2>
 						<div class="space-y-3.5">
 							<!-- AllCafe -->
-							<div
-								class="bg-amber-50/50 p-3 rounded-xl border border-amber-100/60">
-								<label
-									class="block text-xs font-semibold text-amber-900 mb-2"
-									>🧋 AllCafe (จำนวน /
-									ยอดขาย)</label
+							<div class="bg-amber-50/50 p-3 rounded-xl border border-amber-100/60">
+								<label class="block text-xs font-semibold text-amber-900 mb-2"
+									>ALL CAFE (PMA05)</label
 								>
-								<div
-									class="grid grid-cols-2 gap-3">
+								<div class="grid grid-cols-2 gap-3">
 									<input
 										type="text"
 										id="allCafeQty"
 										inputmode="decimal"
 										pattern="[0-9.]*"
 										oninput="formatNumberInput(this)"
-										class="w-full bg-white border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none" />
+										class="w-full bg-white border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none"
+									/>
 									<input
 										type="text"
 										id="allCafeSales"
 										inputmode="decimal"
 										pattern="[0-9.]*"
 										oninput="formatNumberInput(this)"
-										class="w-full bg-white border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none" />
+										class="w-full bg-white border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none"
+									/>
 								</div>
 							</div>
 
 							<!-- Pma60 -->
-							<div
-								class="bg-orange-50/50 p-3 rounded-xl border border-orange-100/60">
-								<label
-									class="block text-xs font-semibold text-orange-900 mb-2"
-									>🍪 Pma60 (จำนวน /
-									ยอดขาย)</label
+							<div class="bg-orange-50/50 p-3 rounded-xl border border-orange-100/60">
+								<label class="block text-xs font-semibold text-orange-900 mb-2"
+									>BAKERY (PMA60)</label
 								>
-								<div
-									class="grid grid-cols-2 gap-3">
+								<div class="grid grid-cols-2 gap-3">
 									<input
 										type="text"
 										id="pma60Qty"
 										inputmode="decimal"
 										pattern="[0-9.]*"
 										oninput="formatNumberInput(this)"
-										class="w-full bg-white border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:ring-2 focus:ring-orange-500 outline-none" />
+										class="w-full bg-white border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:ring-2 focus:ring-orange-500 outline-none"
+									/>
 									<input
 										type="text"
 										id="pma60Sales"
 										inputmode="decimal"
 										pattern="[0-9.]*"
 										oninput="formatNumberInput(this)"
-										class="w-full bg-white border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:ring-2 focus:ring-orange-500 outline-none" />
+										class="w-full bg-white border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:ring-2 focus:ring-orange-500 outline-none"
+									/>
 								</div>
 							</div>
 
 							<!-- Pma62 -->
-							<div
-								class="bg-yellow-50/50 p-3 rounded-xl border border-yellow-100/60">
-								<label
-									class="block text-xs font-semibold text-yellow-900 mb-2"
-									>🥐🍞 Pma62 (จำนวน /
-									ยอดขาย)</label
+							<div class="bg-yellow-50/50 p-3 rounded-xl border border-yellow-100/60">
+								<label class="block text-xs font-semibold text-yellow-900 mb-2"
+									>KADSAN (PMA62)</label
 								>
-								<div
-									class="grid grid-cols-2 gap-3">
+								<div class="grid grid-cols-2 gap-3">
 									<input
 										type="text"
 										id="pma62Qty"
 										inputmode="decimal"
 										pattern="[0-9.]*"
 										oninput="formatNumberInput(this)"
-										class="w-full bg-white border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:ring-2 focus:ring-yellow-500 outline-none" />
+										class="w-full bg-white border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:ring-2 focus:ring-yellow-500 outline-none"
+									/>
 									<input
 										type="text"
 										id="pma62Sales"
 										inputmode="decimal"
 										pattern="[0-9.]*"
 										oninput="formatNumberInput(this)"
-										class="w-full bg-white border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:ring-2 focus:ring-yellow-500 outline-none" />
+										class="w-full bg-white border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:ring-2 focus:ring-yellow-500 outline-none"
+									/>
 								</div>
 							</div>
 
 							<!-- 7-Delivery & Online -->
-							<div
-								class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-								
-<div
-									class="bg-blue-50/50 p-3 rounded-xl border border-blue-100/60">
-									<label
-										class="block text-xs font-semibold text-blue-900 mb-2"
-										>🛵 7-Delivery
-										(ออเดอร์ /
-										ยอดขาย)</label
+							<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+								<div class="bg-blue-50/50 p-3 rounded-xl border border-blue-100/60">
+									<label class="block text-xs font-semibold text-blue-900 mb-2"
+										>7-DELIVERY</label
 									>
-									<div
-										class="grid grid-cols-2 gap-2">
+									<div class="grid grid-cols-2 gap-2">
 										<input
 											type="text"
 											id="delivQty"
 											inputmode="decimal"
 											pattern="[0-9.]*"
 											oninput="formatNumberInput(this)"
-											class="w-full bg-white border border-gray-200 rounded-lg px-2.5 py-1.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+											class="w-full bg-white border border-gray-200 rounded-lg px-2.5 py-1.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+										/>
 										<input
 											type="text"
 											id="delivSales"
 											inputmode="decimal"
 											pattern="[0-9.]*"
 											oninput="formatNumberInput(this)"
-											class="w-full bg-white border border-gray-200 rounded-lg px-2.5 py-1.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+											class="w-full bg-white border border-gray-200 rounded-lg px-2.5 py-1.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+										/>
 									</div>
-								</div>								<div
-									class="bg-blue-50/50 p-3 rounded-xl border border-blue-100/60">
-									<label
-										class="block text-xs font-semibold text-blue-900 mb-2"
-										>All Online
-										(บิล /
-										บาท)</label
+								</div>
+								<div class="bg-blue-50/50 p-3 rounded-xl border border-blue-100/60">
+									<label class="block text-xs font-semibold text-blue-900 mb-2"
+										>ALL ONLINE (O2O)</label
 									>
-									<div
-										class="grid grid-cols-2 gap-2">
+									<div class="grid grid-cols-2 gap-2">
 										<input
 											type="text"
 											id="o2oQty"
 											inputmode="decimal"
 											pattern="[0-9.]*"
 											oninput="formatNumberInput(this)"
-											class="w-full bg-white border border-gray-200 rounded-lg px-2.5 py-1.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+											class="w-full bg-white border border-gray-200 rounded-lg px-2.5 py-1.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+										/>
 										<input
 											type="text"
 											id="o2oBath"
 											inputmode="decimal"
 											pattern="[0-9.]*"
 											oninput="formatNumberInput(this)"
-											class="w-full bg-white border border-gray-200 rounded-lg px-2.5 py-1.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
-									</div>
+											class="w-full bg-white border border-gray-200 rounded-lg px-2.5 py-1.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+										/>
 									</div>
 								</div>
-												<!-- บุญเติม -->
+							</div>
+							<!-- บุญเติม -->
 							<div>
-								<label
-									class="block text-xs font-medium text-gray-600 mb-1"
-									>ตู้เติมเงินบุญเติม
-									(บาท)</label
+								<label class="block text-xs font-medium text-gray-600 mb-1"
+									>BOONTERM (ตู้เติมเงิน)</label
 								>
 								<input
 									type="text"
@@ -381,118 +352,103 @@
 									inputmode="decimal"
 									pattern="[0-9.]*"
 									oninput="formatNumberInput(this)"
-									class="w-full border border-gray-200 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none transition" />
+									class="w-full border border-gray-200 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none transition"
+								/>
 							</div>
 						</div>
 					</div>
 
 					<!-- Section 3: ยอดตัดจ่าย -->
-					<div
-						class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
+					<div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
 						<h2
-							class="text-base font-semibold text-gray-800 border-b border-gray-100 pb-2 mb-4 flex items-center gap-2">
-							<i
-								class="fa-solid fa-calculator text-red-500"></i>
-							ยอดตัดจ่าย
+							class="text-base font-semibold text-gray-800 border-b border-gray-100 pb-2 mb-4 flex items-center gap-2"
+						>
+							<i class="fa-solid fa-calculator text-red-500"></i>
+							รายงานการตัดจ่ายและทุนสูญเสีย
 						</h2>
 
 						<div class="space-y-4">
 							<!-- รายวัน -->
 							<div>
-								<h3
-									class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">
+								<h3 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">
 									ยอดตัดจ่ายรายวันต้นทุน
 								</h3>
-								<div
-									class="grid grid-cols-2 gap-3">
+								<div class="grid grid-cols-2 gap-3">
 									<div>
-										<label
-											class="block text-[11px] text-gray-500 mb-1"
-											>ทุน
-											(บาท)</label
-										>
+										<label class="block text-[11px] text-gray-500 mb-1">ทุน (บาท)</label>
 										<input
 											type="text"
 											id="writeOffDailyCost"
 											inputmode="decimal"
 											pattern="[0-9.]*"
 											oninput="formatNumberInput(this)"
-											class="w-full border border-gray-200 rounded-xl px-3 py-1.5 text-sm focus:ring-2 focus:ring-red-500 outline-none" />
+											class="w-full border border-gray-200 rounded-xl px-3 py-1.5 text-sm focus:ring-2 focus:ring-red-500 outline-none"
+										/>
 									</div>
 									<div>
-										<label
-											class="block text-[11px] text-gray-500 mb-1"
-											>ขาย
-											(บาท)</label
-										>
+										<label class="block text-[11px] text-gray-500 mb-1">ขาย (บาท)</label>
 										<input
 											type="text"
 											id="writeOffDailySell"
 											inputmode="decimal"
 											pattern="[0-9.]*"
 											oninput="formatNumberInput(this)"
-											class="w-full border border-gray-200 rounded-xl px-3 py-1.5 text-sm focus:ring-2 focus:ring-red-500 outline-none" />
+											class="w-full border border-gray-200 rounded-xl px-3 py-1.5 text-sm focus:ring-2 focus:ring-red-500 outline-none"
+										/>
 									</div>
 								</div>
 							</div>
 
 							<!-- สะสม -->
-							<div
-								class="pt-2 border-t border-gray-100">
-								<h3
-									class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">
+							<div class="pt-2 border-t border-gray-100">
+								<h3 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">
 									ตัดจ่ายสะสม
 								</h3>
-								<div
-									class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-									<div
-										class="bg-gray-50 p-2.5 rounded-xl border border-gray-200">
-										<label
-											class="block text-xs font-medium text-gray-700 mb-1.5"
-											>ทุน (ยอด /
-											%)</label
+								<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+									<div class="bg-gray-50 p-2.5 rounded-xl border border-gray-200">
+										<label class="block text-xs font-medium text-gray-700 mb-1.5"
+											>ทุน (ยอด / %)</label
 										>
-										<div
-											class="grid grid-cols-2 gap-2">
+										<div class="grid grid-cols-2 gap-2">
 											<input
 												type="text"
 												id="accumCostVal"
 												inputmode="decimal"
 												pattern="[0-9.]*"
 												oninput="formatNumberInput(this)"
-												class="w-full bg-white border border-gray-200 rounded-lg px-2.5 py-1 text-xs focus:ring-2 focus:ring-red-500 outline-none" />
+												class="w-full bg-white border border-gray-200 rounded-lg px-2.5 py-1 text-xs focus:ring-2 focus:ring-red-500 outline-none"
+											/>
 											<input
 												type="text"
 												id="accumCostPct"
 												inputmode="decimal"
 												pattern="[0-9.]*"
 												oninput="formatNumberInput(this)"
-												class="w-full bg-white border border-gray-200 rounded-lg px-2.5 py-1 text-xs focus:ring-2 focus:ring-red-500 outline-none" />
+												class="w-full bg-white border border-gray-200 rounded-lg px-2.5 py-1 text-xs focus:ring-2 focus:ring-red-500 outline-none"
+											/>
 										</div>
 									</div>
-									<div
-										class="bg-gray-50 p-2.5 rounded-xl border border-gray-200">
-										<label
-											class="block text-xs font-medium text-gray-700 mb-1.5"
-											>ขาย (ยอด /
-											%)</label
+									<div class="bg-gray-50 p-2.5 rounded-xl border border-gray-200">
+										<label class="block text-xs font-medium text-gray-700 mb-1.5"
+											>ขาย (ยอด / %)</label
 										>
-										<div
-											class="grid grid-cols-2 gap-2">
+										<div class="grid grid-cols-2 gap-2">
 											<input
 												type="text"
 												id="accumSellVal"
 												inputmode="decimal"
 												pattern="[0-9.]*"
 												oninput="formatNumberInput(this)"
-												class="w-full bg-white border border-gray-200 rounded-lg px-2.5 py-1 text-xs focus:ring-2 focus:ring-red-500 outline-none" />
+												class="w-full bg-white border border-gray-200 rounded-lg px-2.5 py-1 text-xs focus:ring-2 focus:ring-red-500 outline-none"
+											/>
 											<input
 												type="text"
 												id="accumSellPct"
 												inputmode="decimal"
 												pattern="[0-9.]*"
 												oninput="formatNumberInput(this)"
-												class="w-full bg-white border border-gray-200 rounded-lg px-2.5 py-1 text-xs focus:ring-2 focus:ring-red-500 outline-none" />
+												class="w-full bg-white border border-gray-200 rounded-lg px-2.5 py-1 text-xs focus:ring-2 focus:ring-red-500 outline-none"
+											/>
 										</div>
 									</div>
 								</div>
@@ -501,62 +457,53 @@
 					</div>
 
 					<!-- Section 4: แสตมป์ -->
-					<div
-						class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
+					<div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
 						<div class="flex items-center justify-between mb-3">
-							<h2
-								class="text-base font-semibold text-gray-800 flex items-center gap-2">
-								<i
-									class="fa-solid fa-stamp text-purple-500"></i>
+							<h2 class="text-base font-semibold text-gray-800 flex items-center gap-2">
+								<i class="fa-solid fa-stamp text-purple-500"></i>
 								ยอดแจกแสตมป์ประจำวัน
 							</h2>
 							<button
 								onclick="togglebox()"
 								id="togglebox"
-								class="bg-gray-800 text-white px-1 py-1 rounded-3xl text-xs font-semibold">ซ่อน
+								class="bg-gray-800 text-white px-1 py-1 rounded-3xl text-xs font-semibold"
+							>
+								ซ่อน
 							</button>
 						</div>
-						<div
-							class="grid grid-cols-3 gap-3 py-3"
-							id="boxstamp">
+						<div class="grid grid-cols-3 gap-3 py-3" id="boxstamp">
 							<div>
-								<label
-									class="block text-xs font-medium text-gray-600 mb-1"
-									>1 บาท</label
-								>
+								<label class="block text-xs font-medium text-gray-600 mb-1">1 บาท</label>
 								<input
 									type="text"
 									id="stamp1"
 									inputmode="decimal"
 									pattern="[0-9.]*"
 									oninput="formatNumberInput(this)"
-									class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 outline-none" />
+									class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 outline-none"
+								/>
 							</div>
 							<div>
-								<label
-									class="block text-xs font-medium text-gray-600 mb-1"
-									>3 บาท</label
-								>
+								<label class="block text-xs font-medium text-gray-600 mb-1">3 บาท</label>
 								<input
 									type="text"
 									id="stamp3"
 									inputmode="decimal"
 									pattern="[0-9.]*"
 									oninput="formatNumberInput(this)"
-									class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 outline-none" />
+									class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 outline-none"
+								/>
 							</div>
 							<div>
-								<label
-									class="block text-xs font-medium text-gray-600 mb-1"
-									>M-Stamp</label
-								>
+								<label class="block text-xs font-medium text-gray-600 mb-1">M-Stamp</label>
 								<input
 									type="text"
 									id="stampM"
 									inputmode="decimal"
 									pattern="[0-9.]*"
 									oninput="formatNumberInput(this)"
-									class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 outline-none" />
+									class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 outline-none"
+								/>
 							</div>
 						</div>
 					</div>
@@ -567,17 +514,16 @@
 					<div class="sticky top-20 space-y-4">
 						<!-- Preview Card -->
 						<div
-							class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col">
+							class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col"
+						>
 							<div
-								class="bg-gray-800 text-gray-200 px-4 py-3 flex items-center justify-between">
-								<span
-									class="text-sm font-medium flex items-center gap-2">
-									<i
-										class="fa-regular fa-paper-plane text-emerald-400"></i>
+								class="bg-gray-800 text-gray-200 px-4 py-3 flex items-center justify-between"
+							>
+								<span class="text-sm font-medium flex items-center gap-2">
+									<i class="fa-regular fa-paper-plane text-emerald-400"></i>
 									ตัวอย่างข้อความที่จะคัดลอก
 								</span>
-								<span
-									class="text-[11px] bg-gray-700 text-gray-300 px-2 py-0.5 rounded-full"
+								<span class="text-[11px] bg-gray-700 text-gray-300 px-2 py-0.5 rounded-full"
 									>LINE Ready</span
 								>
 							</div>
@@ -586,41 +532,41 @@
 							<div class="p-4 bg-emerald-950/5">
 								<div
 									id="previewFormatted"
-									class="w-full h-[460px] p-4 bg-white text-gray-800 rounded-xl border border-gray-200 font-mono text-sm leading-relaxed overflow-y-auto whitespace-pre-wrap shadow-inner custom-scrollbar"></div>
+									class="w-full h-[460px] p-4 bg-white text-gray-800 rounded-xl border border-gray-200 font-mono text-sm leading-relaxed overflow-y-auto whitespace-pre-wrap shadow-inner custom-scrollbar"
+								></div>
 								<!-- Hidden Plain Textarea for Clean Copying -->
-								<textarea
-									id="previewText"
-									class="hidden"></textarea>
+								<textarea id="previewText" class="hidden"></textarea>
 							</div>
 
 							<!-- Action Button -->
-							<div
-								class="p-4 bg-white border-t border-gray-100">
+							<div class="w-full flex justify-center items-center px-2 pt-5 pb-1">
+								<button
+									id="saveBtn"
+									class="w-max bg-[#1058438C] text-white px-10 py-2 rounded-xl gap-2"
+								>
+									บันทึกข้อมูล
+								</button>
+							</div>
+							<div class="p-4 bg-white border-gray-100">
 								<button
 									onclick="copyToClipboard()"
-									class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-semibold py-3.5 px-4 rounded-xl shadow-lg shadow-emerald-600/30 transition duration-150 flex items-center justify-center gap-2 text-base">
-									<i
-										class="fa-regular fa-copy text-lg"></i>
-									<span
-										>คัดลอกข้อความรายงาน</span
-									>
+									class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-semibold py-3.5 px-4 rounded-xl shadow-lg shadow-emerald-600/30 transition duration-150 flex items-center justify-center gap-2 text-base"
+								>
+									<i class="fa-regular fa-copy text-lg"></i>
+									<span>คัดลอกข้อความรายงาน</span>
 								</button>
 							</div>
 						</div>
 
 						<!-- Quick Tip -->
 						<div
-							class="p-3.5 bg-emerald-50 rounded-xl border border-emerald-100 text-xs text-emerald-800 flex items-start gap-2.5">
-							<i
-								class="fa-solid fa-circle-info text-emerald-600 text-base mt-0.5"></i>
+							class="p-3.5 bg-emerald-50 rounded-xl border border-emerald-100 text-xs text-emerald-800 flex items-start gap-2.5"
+						>
+							<i class="fa-solid fa-circle-info text-emerald-600 text-base mt-0.5"></i>
 							<span
 								>ช่องที่ยังไม่ได้กรอกข้อมูลจะแสดงเป็น
-								<span
-									class="text-red-600 font-semibold"
-									>[-]</span
-								>
-								สีแดง
-								เมื่อคัดลอกไปใช้งานจะคัดลอกเฉพาะข้อความปกติครับ</span
+								<span class="text-red-600 font-semibold">[-]</span>
+								สีแดง เมื่อคัดลอกไปใช้งานจะคัดลอกเฉพาะข้อความปกติครับ</span
 							>
 						</div>
 					</div>
@@ -631,219 +577,17 @@
 		<!-- Notification Toast -->
 		<div
 			id="toast"
-			class="fixed bottom-6 right-6 transform translate-y-20 opacity-0 transition-all duration-300 z-50 bg-gray-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
+			class="fixed bottom-6 right-6 transform translate-y-20 opacity-0 transition-all duration-300 z-50 bg-gray-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3"
+		>
 			<div class="bg-emerald-500 rounded-full p-1 text-white">
 				<i class="fa-solid fa-check text-xs"></i>
 			</div>
-			<span class="text-sm font-medium"
-				>คัดลอกข้อความลง Clipboard เรียบร้อยแล้ว!</span
-			>
+			<span class="text-sm font-medium">คัดลอกข้อความลง Clipboard เรียบร้อยแล้ว!</span>
 		</div>
 
-		<script>
-						        // Helper function to format input values with commas automatically
-						        function formatNumberInput(input) {
-						            const cursorPosition = input.selectionStart;
-						            const originalLength = input.value.length;
-
-						            let val = input.value.replace(/[^0-9.]/g, '');
-
-						            const parts = val.split('.');
-						            if (parts.length > 2) {
-						                val = parts[0] + '.' + parts.slice(1).join('');
-						            }
-
-						            if (parts[0]) {
-						                parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-						            }
-
-						            input.value = parts.join('.');
-
-						            const newLength = input.value.length;
-						            const positionDiff = newLength - originalLength;
-						            input.setSelectionRange(cursorPosition + positionDiff, cursorPosition + positionDiff);
-
-						            // Recalculate percentages if related fields are modified
-						            if (['accumTotalSales', 'accumCostVal', 'accumSellVal'].includes(input.id)) {
-						                calculateAccumPercent();
-						            } else {
-						                updateReport();
-						            }
-						        }
-
-						        // Calculate accumulated write-off percentages automatically
-						        function calculateAccumPercent() {
-						            const totalSalesStr = document.getElementById('accumTotalSales').value.replace(/,/g, '');
-						            const costValStr = document.getElementById('accumCostVal').value.replace(/,/g, '');
-						            const sellValStr = document.getElementById('accumSellVal').value.replace(/,/g, '');
-
-						            const totalSales = parseFloat(totalSalesStr);
-						            const costVal = parseFloat(costValStr);
-						            const sellVal = parseFloat(sellValStr);
-
-						            if (!isNaN(totalSales) && totalSales > 0) {
-						                if (!isNaN(costVal)) {
-						                    const costPct = (costVal / totalSales) * 100;
-						                    document.getElementById('accumCostPct').value = costPct.toFixed(2);
-						                }
-						                if (!isNaN(sellVal)) {
-						                    const sellPct = (sellVal / totalSales) * 100;
-						                    document.getElementById('accumSellPct').value = sellPct.toFixed(2);
-						                }
-						            }
-
-						            updateReport();
-						        }
-
-						        // Format date to Thai Buddhist Era DD/MM/YYYY
-						        function getFormattedThaiDate() {
-						            const dateInput = document.getElementById('reportDate').value;
-						            if (!dateInput) {
-						                const now = new Date();
-						                const d = String(now.getDate()).padStart(2, '0');
-						                const m = String(now.getMonth() + 1).padStart(2, '0');
-						                const y = now.getFullYear() + 543;
-						                return `${d}/${m}/${y}`;
-						            }
-						            const [year, month, day] = dateInput.split('-');
-						            const thaiYear = parseInt(year, 10) + 543;
-						            return `${day}/${month}/${thaiYear}`;
-						        }
-
-						        // Update both rich preview (with red missing tags) and clean copy text
-						        function updateReport() {
-						            const dateStr = getFormattedThaiDate();
-						            const getVal = (id) => document.getElementById(id).value.trim();
-
-						            const f = (val) => val ? val : '<span class="text-red-500 font-semibold">[-]</span>';
-						            const c = (val) => val ? val : '';
-
-						            const sales = getVal('sales');
-						            const customers = getVal('customers');
-						            const perHead = getVal('perHead');
-						            const tmw = getVal('tmw');
-
-						            const allCafeQty = getVal('allCafeQty');
-						            const allCafeSales = getVal('allCafeSales');
-						            const pma60Qty = getVal('pma60Qty');
-						            const pma60Sales = getVal('pma60Sales');
-						            const pma62Qty = getVal('pma62Qty');
-						            const pma62Sales = getVal('pma62Sales');
-						            const delivQty = getVal('delivQty');
-						            const delivSales = getVal('delivSales');
-						            const o2oQty = getVal('o2oQty');
-							const o2oBath = getVal('o2oBath');
-						            const boonterm = getVal('boonterm');
-
-						            const writeOffDailyCost = getVal('writeOffDailyCost');
-						            const writeOffDailySell = getVal('writeOffDailySell');
-						            const accumCostVal = getVal('accumCostVal');
-						            const accumCostPct = getVal('accumCostPct');
-						            const accumSellVal = getVal('accumSellVal');
-						            const accumSellPct = getVal('accumSellPct');
-
-            const stamp1 = getVal('stamp1');
-            const stamp3 = getVal('stamp3');
-            const stampM = getVal('stampM');
-
-            // เช็กว่ากล่องแสตมป์เปิดแสดงอยู่หรือไม่
-            const isStampVisible = !document.getElementById('boxstamp').classList.contains('hidden');
-
-            const stampHtmlPart = isStampVisible ? `\n\t\nยอดแจกแสตมป์ประจำวัน\n\t1 = ${f(stamp1)}\n\t3 = ${f(stamp3)}\n\tM = ${f(stampM)}` : '';
-            const stampCleanPart = isStampVisible ? `\n\nยอดแจกแสตมป์ประจำวัน\n  1 = ${c(stamp1)}\n  3 = ${c(stamp3)}\n  M = ${c(stampM)}` : '';
-
-            // HTML Preview with Red Highlights
-            const htmlPreview = `05610บางมะเดื่อ🤩
-${dateStr}  ผลัด สิ้นวัน
-ยอดขาย= ${f(sales)}
-🍇ลูกค้า= ${f(customers)}
-🍒ต่อหัว= ${f(perHead)}
-🍭TMw= ${f(tmw)}%
-🧋AllCafe= ${f(allCafeQty)}/${f(allCafeSales)}
-🍪Pma60 = ${f(pma60Qty)}/${f(pma60Sales)}
-🥐Pma62= ${f(pma62Qty)}/${f(pma62Sales)}
-🛵7-Delivery = ${f(delivQty)}/${f(delivSales)}
-All Online = ${f(o2oQty)}/${f(o2oBath)}
-ตู้เติมเงินบุญเติม = ${f(boonterm)}
-
-ตัดจ่ายรายวัน
-	ทุน = ${f(writeOffDailyCost)}
-	ขาย = ${f(writeOffDailySell)}
-ตัดจ่ายสะสม
-	ทุน = ${f(accumCostVal)}/${f(accumCostPct)}
-	ขาย = ${f(accumSellVal)}/${f(accumSellPct)}${stampHtmlPart}`;
-
-            // Clean Plain Text for Clipboard (ลบเว้นวรรคหน้าบรรทัดออกให้ด้วยครับ)
-            const cleanText = `05610บางมะเดื่อ🤩
-${dateStr} ผลัดสิ้นวัน
-ยอดขาย= ${c(sales)}
-🍇ลูกค้า= ${c(customers)}
-🍒ต่อหัว= ${c(perHead)}
-🍭TMw= ${c(tmw)}%
-🧋AllCafe= ${c(allCafeQty)}/${c(allCafeSales)}
-🍪Pma60 = ${c(pma60Qty)}/${c(pma60Sales)}
-🥐🍞Pma62= ${c(pma62Qty)}/${c(pma62Sales)}
-🛵7-Delivery = ${c(delivQty)}/${c(delivSales)}
-All Online = ${c(o2oQty)}/${c(o2oBath)}
-ตู้เติมเงินบุญเติม = ${c(boonterm)}
-
-ยอดตัดจ่ายรายวันต้นทุน
-  ทุน= ${c(writeOffDailyCost)}
-  ขาย= ${c(writeOffDailySell)}
-ตัดจ่ายสะสม
-  ทุน = ${c(accumCostVal)}/${c(accumCostPct)}
-  ขาย = ${c(accumSellVal)}/${c(accumSellPct)}${stampCleanPart}`;
-						            document.getElementById('previewFormatted').innerHTML = htmlPreview;
-						            document.getElementById('previewText').value = cleanText;
-						        }
-
-						        // Copy clean text to clipboard
-						        function copyToClipboard() {
-						            const copyText = document.getElementById('previewText');
-						            copyText.classList.remove('hidden');
-						            copyText.select();
-						            copyText.setSelectionRange(0, 99999);
-						            document.execCommand('copy');
-						            copyText.classList.add('hidden');
-
-						            const toast = document.getElementById('toast');
-						            toast.classList.remove('translate-y-20', 'opacity-0');
-						            setTimeout(() => {
-						                toast.classList.add('translate-y-20', 'opacity-0');
-						            }, 2500);
-						        }
-
-						        // Reset all inputs to blank
-						        function resetForm() {
-						            const inputs = document.querySelectorAll('input[type="text"]');
-						            inputs.forEach(input => input.value = '');
-						            updateReport();
-						        }
-
-						        // Initialize on page load
-						        window.onload = function() {
-						            const now = new Date();
-						            const yyyy = now.getFullYear();
-						            const mm = String(now.getMonth() + 1).padStart(2, '0');
-						            const dd = String(now.getDate()).padStart(2, '0');
-						            document.getElementById('reportDate').value = `${yyyy}-${mm}-${dd}`;
-						            updateReport();
-						        };
-							function togglebox() {
-	const box = document.getElementById("boxstamp");
-	const btn = document.getElementById("togglebox");
-
-	if (box.classList.contains("hidden")) {
-		box.classList.remove("hidden");
-		btn.textContent = "ซ่อน";
-	} else {
-		box.classList.add("hidden");
-		btn.textContent = "แสดง";
-	}
-	updateReport(); // สั่งอัปเดตข้อความตัวอย่างทันที
-}
-		</script>
+		<script src="script.js"></script>
 	</body>
+
 	<!-- Tailwind CSS CDN -->
 	<script src="https://cdn.tailwindcss.com"></script>
 </html>
