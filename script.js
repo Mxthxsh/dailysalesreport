@@ -68,10 +68,25 @@ function getFormattedThaiDate() {
 	return `${day}/${month}/${thaiYear}`;
 }
 
-// Update both rich preview (with red missing tags) and clean copy text อัปเดตทั้งข้อความแสดงตัวอย่างแบบสมบูรณ์ (ที่มีแท็กสีแดงแสดงว่าขาดหาย) และข้อความต้นฉบับให้เรียบร้อย
+// Update both rich preview (with red missing tags) and clean copy text
 function updateReport() {
 	const dateStr = getFormattedThaiDate();
 	const getVal = (id) => document.getElementById(id).value.trim();
+
+	const shiftVal = document.getElementById("shiftSelect").value;
+	let shiftHtmlText = '<span class="text-red-500 font-semibold">[เลือกผลัด]</span>';
+	let shiftCleanText = "";
+
+	if (shiftVal === "shift1") {
+		shiftHtmlText = "ผลัดเช้า";
+		shiftCleanText = "ผลัดเช้า";
+	} else if (shiftVal === "shift2") {
+		shiftHtmlText = "ผลัดบ่าย";
+		shiftCleanText = "ผลัดบ่าย";
+	} else if (shiftVal === "shift3") {
+		shiftHtmlText = "ผลัดสิ้นวัน";
+		shiftCleanText = "ผลัดสิ้นวัน";
+	}
 
 	const f = (val) => (val ? val : '<span class="text-red-500 font-semibold">[-]</span>');
 	const c = (val) => (val ? val : "");
@@ -108,57 +123,108 @@ function updateReport() {
 	const isStampVisible = !document.getElementById("boxstamp").classList.contains("hidden");
 
 	const stampHtmlPart = isStampVisible
-		? `\n\t\nยอดแจกแสตมป์ประจำวัน\n\t1 = ${f(stamp1)}\n\t3 = ${f(stamp3)}\n\tM = ${f(stampM)}`
+		? `\n\nยอดแจกแสตมป์ประจำวัน\n  1 = ${f(stamp1)}\n  3 = ${f(stamp3)}\n  M = ${f(stampM)}`
 		: "";
 	const stampCleanPart = isStampVisible
 		? `\n\nยอดแจกแสตมป์ประจำวัน\n  1 = ${c(stamp1)}\n  3 = ${c(stamp3)}\n  M = ${c(stampM)}`
 		: "";
 
-	// HTML Preview with Red Highlights
-	const htmlPreview = ` 05610 สาขา บางมะเดื่อ 🤩
-${dateStr}  ผลัด สิ้นวัน
-ยอดขาย= ${f(sales)}
+	let htmlPreview = "";
+	let cleanText = "";
+
+	// กรณีเลือก ผลัดเช้า หรือ ผลัดบ่าย
+	if (shiftVal === "shift1" || shiftVal === "shift2") {
+		htmlPreview = `  05610 บางมะเดื่อ🤩
+${dateStr} ${shiftHtmlText}
+
+📌สรุปยอดขาย
+🎉ยอดขาย = ${f(sales)}
 🍇ลูกค้า= ${f(customers)}
-🍒ต่อหัว= ${f(perHead)}
-🍭TMw= ${f(tmw)}%
+🛍️ต่อหัว = ${f(perHead)}
+🍭TMW = ${f(tmw)}%
+
+📌ยอดขายเพิ่มเติม
 🧋AllCafe= ${f(allCafeQty)}/${f(allCafeSales)}
-🍪Pma60 = ${f(pma60Qty)}/${f(pma60Sales)}
+🍞Pma60 = ${f(pma60Qty)}/${f(pma60Sales)}
 🥐Pma62= ${f(pma62Qty)}/${f(pma62Sales)}
 🛵7-Delivery = ${f(delivQty)}/${f(delivSales)}
-All Online = ${f(o2oQty)}/${f(o2oBath)}
-ตู้เติมเงินบุญเติม = ${f(boonterm)}
+📦All online = ${f(o2oQty)}/${f(o2oBath)}`;
 
-ตัดจ่ายรายวัน
-	ทุน = ${f(writeOffDailyCost)}
-	ขาย = ${f(writeOffDailySell)}
+		cleanText = `  05610 บางมะเดื่อ🤩
+${dateStr} ${shiftCleanText}
+
+📌สรุปยอดขาย
+🎉ยอดขาย = ${c(sales)}
+🍇ลูกค้า= ${c(customers)}
+🛍️ต่อหัว = ${c(perHead)}
+🍭TMW = ${c(tmw)}%
+
+📌ยอดขายเพิ่มเติม
+🧋AllCafe= ${c(allCafeQty)}/${c(allCafeSales)}
+🍞Pma60 = ${c(pma60Qty)}/${c(pma60Sales)}
+🥐Pma62= ${c(pma62Qty)}/${c(pma62Sales)}
+🛵7-Delivery = ${c(delivQty)}/${c(delivSales)}
+📦All online = ${c(o2oQty)}/${c(o2oBath)}`;
+	} else {
+		// กรณีเลือก ผลัดสิ้นวัน (หรือยังไม่เลือกผลัด)
+		htmlPreview = `  05610 บางมะเดื่อ🤩
+${dateStr} ${shiftHtmlText}
+
+📌 สรุปยอดขาย
+🎉ยอดขาย = ${f(sales)}
+🍇ลูกค้า= ${f(customers)}
+🛍️ต่อหัว = ${f(perHead)}
+🍭TMW = ${f(tmw)}%
+
+📌 ยอดขายเพิ่มเติม
+🧋AllCafe= ${f(allCafeQty)}/${f(allCafeSales)}
+🍞Pma60 = ${f(pma60Qty)}/${f(pma60Sales)}
+🥐Pma62= ${f(pma62Qty)}/${f(pma62Sales)}
+🛵7-Delivery = ${f(delivQty)}/${f(delivSales)}
+📦All online = ${f(o2oQty)}/${f(o2oBath)}
+
+📌 ตัดจ่าย
+ยอดตัดจ่ายรายวันต้นทุน
+  ทุน= ${f(writeOffDailyCost)}
+  ขาย= ${f(writeOffDailySell)}
 ตัดจ่ายสะสม
-	ทุน = ${f(accumCostVal)}/${f(accumCostPct)}
-	ขาย = ${f(accumSellVal)}/${f(accumSellPct)}${stampHtmlPart}`;
+  ทุน = ${f(accumCostVal)}/${f(accumCostPct)}
+  ขาย = ${f(accumSellVal)}/${f(accumSellPct)}
 
-	// Clean Plain Text for Clipboard (ลบเว้นวรรคหน้าบรรทัดออกให้ด้วยครับ)
-	const cleanText = `05610บางมะเดื่อ🤩
-			${dateStr} ผลัดสิ้นวัน
-			ยอดขาย= ${c(sales)}
-			🍇ลูกค้า= ${c(customers)}
-			🍒ต่อหัว= ${c(perHead)}
-			🍭TMW= ${c(tmw)}%
-			🧋AllCafe= ${c(allCafeQty)}/${c(allCafeSales)}
-			🍪Pma60 = ${c(pma60Qty)}/${c(pma60Sales)}
-			🥐🍞Pma62= ${c(pma62Qty)}/${c(pma62Sales)}
-			🛵7-Delivery = ${c(delivQty)}/${c(delivSales)}
-			All Online = ${c(o2oQty)}/${c(o2oBath)}
-			ตู้เติมเงินบุญเติม = ${c(boonterm)}
+📌 อื่นๆ
+📮ตู้เติมเงินบุญเติม = ${f(boonterm)}${stampHtmlPart}`;
 
-			ยอดตัดจ่ายรายวันต้นทุน
-			  ทุน= ${c(writeOffDailyCost)}
-			  ขาย= ${c(writeOffDailySell)}
-			ตัดจ่ายสะสม
-			  ทุน = ${c(accumCostVal)}/${c(accumCostPct)}
-			  ขาย = ${c(accumSellVal)}/${c(accumSellPct)}${stampCleanPart}`;
+		cleanText = `  05610 บางมะเดื่อ🤩
+${dateStr} ${shiftCleanText}
+
+📌 สรุปยอดขาย
+🎉ยอดขาย = ${c(sales)}
+🍇ลูกค้า= ${c(customers)}
+🛍️ต่อหัว = ${c(perHead)}
+🍭TMW = ${c(tmw)}%
+
+📌 ยอดขายเพิ่มเติม
+🧋AllCafe= ${c(allCafeQty)}/${c(allCafeSales)}
+🍞Pma60 = ${c(pma60Qty)}/${c(pma60Sales)}
+🥐Pma62= ${c(pma62Qty)}/${c(pma62Sales)}
+🛵7-Delivery = ${c(delivQty)}/${c(delivSales)}
+📦All online = ${c(o2oQty)}/${c(o2oBath)}
+
+📌 ตัดจ่าย
+ยอดตัดจ่ายรายวันต้นทุน
+  ทุน= ${c(writeOffDailyCost)}
+  ขาย= ${c(writeOffDailySell)}
+ตัดจ่ายสะสม
+  ทุน = ${c(accumCostVal)}/${c(accumCostPct)}
+  ขาย = ${c(accumSellVal)}/${c(accumSellPct)}
+
+📌 อื่นๆ
+📮ตู้เติมเงินบุญเติม = ${c(boonterm)}${stampCleanPart}`;
+	}
+
 	document.getElementById("previewFormatted").innerHTML = htmlPreview;
 	document.getElementById("previewText").value = cleanText;
 }
-
 // Copy clean text to clipboard
 function copyToClipboard() {
 	const copyText = document.getElementById("previewText");
@@ -204,40 +270,97 @@ function togglebox() {
 	}
 	updateReport(); // สั่งอัปเดตข้อความตัวอย่างทันที
 }
-// 1. ฟังก์ชันบันทึกทุกช่องในหน้าเว็บ
-document.getElementById("saveBtn").addEventListener("click", function () {
-	const allData = {}; // สร้างกล่องเปล่าไว้เก็บข้อมูลทุกช่อง
+const STORAGE_KEY = 'reportHistoryList'; // ชื่อกล่องเก็บประวัติในเครื่อง
 
-	// กวาดหา input, select, textarea ทั้งหมดที่มี id
-	document.querySelectorAll("input[id], select[id], textarea[id]").forEach((el) => {
-		if (el.type === "checkbox" || el.type === "radio") {
-			allData[el.id] = el.checked; // ถ้าเป็นช่องติ๊กถูก ให้จำว่าติ๊กหรือไม่ติ๊ก
-		} else {
-			allData[el.id] = el.value; // ถ้าเป็นช่องพิมพ์/ตัวเลือก ให้จำค่าที่กรอก
-		}
-	});
+// 1. ฟังก์ชันกดบันทึก (เก็บต่อท้าย ไม่ทับของเดิม)
+document.getElementById('saveHistoryBtn').addEventListener('click', function() {
+  const formData = {};
+  
+  // กวาดเก็บค่าจากทุกช่องที่มี id
+  document.querySelectorAll('input[id], select[id], textarea[id]').forEach(el => {
+    formData[el.id] = (el.type === 'checkbox' || el.type === 'radio') ? el.checked : el.value;
+  });
 
-	// บันทึกทั้งหมดลงเครื่อง
-	localStorage.setItem("fullReportData", JSON.stringify(allData));
-	alert("บันทึกข้อมูลทั้งหมดเรียบร้อยครับ!");
+  // สร้างก้อนข้อมูลใหม่ พร้อม ID และวันเวลาที่บันทึก
+  const newRecord = {
+    recordId: Date.now(), // ใช้เวลาปัจจุบันเป็นรหัสอ้างอิงไม่ให้ซ้ำ
+    timestamp: new Date().toLocaleString('th-TH', { 
+      dateStyle: 'medium', 
+      timeStyle: 'short' 
+    }),
+    data: formData
+  };
+
+  // ดึงประวัติเก่าออกมาก่อน (ถ้ายังไม่มี ให้สร้างเป็นลิสต์ว่าง [])
+  const history = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  
+  // เอาข้อมูลใหม่ไปไว้บนสุด (ล่าสุดขึ้นก่อน)
+  history.unshift(newRecord);
+
+  // บันทึกกลับลงเครื่อง
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+  
+  alert('บันทึกเข้าประวัติเรียบร้อยครับ!');
+  renderHistory(); // อัปเดตรายการประวัติบนหน้าจอทันที
 });
 
-// 2. โหลดข้อมูลทั้งหมดกลับมาใส่ทุกช่องเมื่อเปิดหน้าเว็บ
-window.addEventListener("load", function () {
-	const saved = localStorage.getItem("fullReportData");
-	if (!saved) return;
+// 2. ฟังก์ชันแสดงรายการประวัติบนหน้าเว็บ
+function renderHistory() {
+  const listContainer = document.getElementById('historyList');
+  const history = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 
-	const allData = JSON.parse(saved);
+  if (history.length === 0) {
+    listContainer.innerHTML = '<p class="text-gray-400 text-sm">ยังไม่มีประวัติการบันทึก</p>';
+    return;
+  }
 
-	// วนลูปเอาค่าที่เซฟไว้ กลับไปใส่คืนทีละช่องตาม id
-	for (const id in allData) {
-		const el = document.getElementById(id);
-		if (el) {
-			if (el.type === "checkbox" || el.type === "radio") {
-				el.checked = allData[id];
-			} else {
-				el.value = allData[id];
-			}
-		}
-	}
-});
+  // สร้างการ์ดรายการทีละอัน
+  listContainer.innerHTML = history.map(item => `
+    <div class="border p-3 rounded flex justify-between items-center bg-white shadow-sm">
+      <div>
+        <div class="font-semibold text-sm">บันทึกเมื่อ: ${item.timestamp}</div>
+      </div>
+      <div class="space-x-2">
+        <button onclick="loadRecord(${item.recordId})" class="bg-blue-500 text-white text-xs px-3 py-1 rounded">
+          เรียกดูข้อมูล
+        </button>
+        <button onclick="deleteRecord(${item.recordId})" class="bg-red-500 text-white text-xs px-3 py-1 rounded">
+          ลบ
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// 3. ฟังก์ชันดึงข้อมูลเก่ากลับขึ้นมาใส่ในช่องกรอก
+function loadRecord(recordId) {
+  const history = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  const target = history.find(item => item.recordId === recordId);
+  if (!target) return;
+
+  for (const id in target.data) {
+    const el = document.getElementById(id);
+    if (el) {
+      if (el.type === 'checkbox' || el.type === 'radio') {
+        el.checked = target.data[id];
+      } else {
+        el.value = target.data[id];
+      }
+    }
+  }
+  updateReport(); // เพิ่มบรรทัดนี้เพื่อให้หน้าพรีวิวอัปเดตทันทีครับ
+  alert('โหลดข้อมูลวันที่ ' + target.timestamp + ' กลับมาแล้วครับ');
+}
+// 4. ฟังก์ชันลบประวัติรายการนั้นทิ้ง
+function deleteRecord(recordId) {
+  if (!confirm('ต้องการลบประวัติรายการนี้ใช่ไหมครับ?')) return;
+  
+  let history = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  history = history.filter(item => item.recordId !== recordId);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+  
+  renderHistory(); // อัปเดตรายการใหม่
+}
+
+// โหลดรายการประวัติมาแสดงทันทีที่เปิดเว็บแอป
+window.addEventListener('load', renderHistory);
